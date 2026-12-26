@@ -1,0 +1,1351 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
+<meta name="description" content="EMA NEWS - Ethiopia, Africa and World News">
+<title>EMA NEWS | Global News</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial,"Noto Sans Ethiopic",sans-serif;
+  background:#f4f6f9;
+  color:#172033;
+}
+
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;font-family:inherit}
+
+.container{
+  width:94%;
+  max-width:1200px;
+  margin:auto;
+}
+
+/* TOP BAR */
+.topbar{
+  background:#101827;
+  color:white;
+  padding:10px 0;
+  font-size:12px;
+}
+
+.top-flex{
+  display:flex;
+  justify-content:space-between;
+  gap:10px;
+}
+
+/* HEADER */
+header{
+  background:white;
+  padding:18px 0;
+  border-bottom:1px solid #eee;
+}
+
+.header-flex{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:27px;
+  font-weight:900;
+  letter-spacing:-1px;
+  color:#101827;
+}
+
+.logo span{color:#e12635}
+
+.logo small{
+  display:block;
+  font-size:9px;
+  letter-spacing:2px;
+  color:#777;
+  margin-top:3px;
+}
+
+.header-actions{
+  display:flex;
+  gap:9px;
+  align-items:center;
+}
+
+.header-actions button{
+  border:0;
+  padding:9px 12px;
+  border-radius:6px;
+  background:#f0f1f4;
+  font-weight:bold;
+}
+
+/* NAVIGATION */
+nav{
+  background:#fff;
+  border-bottom:1px solid #eee;
+  overflow-x:auto;
+  white-space:nowrap;
+}
+
+.nav-links{
+  display:flex;
+  gap:25px;
+  padding:15px 0;
+}
+
+.nav-links button{
+  border:0;
+  background:none;
+  font-weight:bold;
+  font-size:13px;
+  color:#555;
+}
+
+.nav-links button.active{
+  color:#e12635;
+}
+
+/* BREAKING NEWS */
+.breaking{
+  background:#e12635;
+  color:white;
+  padding:12px 0;
+}
+
+.breaking-flex{
+  display:flex;
+  gap:13px;
+  align-items:center;
+  font-size:13px;
+}
+
+.breaking-label{
+  background:white;
+  color:#e12635;
+  padding:5px 9px;
+  font-weight:bold;
+  border-radius:3px;
+  white-space:nowrap;
+}
+
+/* MAIN */
+main{padding:25px 0}
+
+.section-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  gap:10px;
+}
+
+.section-title h2{font-size:23px}
+.section-title span{color:#e12635}
+
+.updated{
+  font-size:11px;
+  color:#777;
+}
+
+/* HERO */
+.hero{
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+  margin-bottom:35px;
+}
+
+.hero-main{
+  min-height:310px;
+  background:linear-gradient(135deg,#101827,#354b69);
+  border-radius:10px;
+  padding:25px;
+  color:white;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero-main:before{
+  content:"🌍";
+  position:absolute;
+  right:30px;
+  top:35px;
+  font-size:100px;
+  opacity:.35;
+}
+
+.hero-main>*{position:relative}
+
+.tag{
+  display:inline-block;
+  background:#e12635;
+  color:white;
+  font-size:11px;
+  padding:6px 10px;
+  border-radius:3px;
+  margin-bottom:13px;
+  width:max-content;
+}
+
+.hero-main h1{
+  font-size:30px;
+  line-height:1.3;
+  margin-bottom:10px;
+}
+
+.hero-main p{
+  color:#d5dce7;
+  font-size:14px;
+  line-height:1.6;
+}
+
+.hero-side{
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+}
+
+.side-card{
+  background:white;
+  padding:20px;
+  border-radius:9px;
+  border-left:4px solid #e12635;
+  flex:1;
+}
+
+.side-card h3{
+  font-size:16px;
+  margin:10px 0;
+}
+
+.side-card p{
+  font-size:12px;
+  color:#777;
+  line-height:1.5;
+}
+
+/* SEARCH */
+.search-box{
+  display:flex;
+  gap:8px;
+  margin-bottom:25px;
+}
+
+.search-box input{
+  flex:1;
+  min-width:0;
+  padding:13px;
+  border:1px solid #ddd;
+  border-radius:6px;
+  outline:none;
+  font-size:14px;
+}
+
+.search-box button{
+  border:0;
+  background:#e12635;
+  color:white;
+  padding:0 20px;
+  border-radius:6px;
+  font-weight:bold;
+}
+
+/* CATEGORIES */
+.categories{
+  display:flex;
+  gap:9px;
+  overflow-x:auto;
+  padding-bottom:15px;
+  margin-bottom:20px;
+}
+
+.category{
+  padding:9px 16px;
+  border:1px solid #ddd;
+  border-radius:30px;
+  background:white;
+  white-space:nowrap;
+  font-size:12px;
+  font-weight:bold;
+}
+
+.category.active{
+  background:#e12635;
+  color:white;
+  border-color:#e12635;
+}
+
+/* NEWS GRID */
+.news-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.news-card{
+  background:white;
+  border-radius:9px;
+  overflow:hidden;
+  border:1px solid #eee;
+  transition:.2s;
+}
+
+.news-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 5px 20px #00000010;
+}
+
+.news-image{
+  height:165px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#dce5f1,#f4f6fa);
+  font-size:65px;
+  overflow:hidden;
+  position:relative;
+}
+
+.news-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+
+.news-content{padding:17px}
+
+.news-category{
+  color:#e12635;
+  font-size:11px;
+  font-weight:bold;
+  text-transform:uppercase;
+}
+
+.news-content h3{
+  font-size:16px;
+  line-height:1.5;
+  margin:10px 0;
+}
+
+.news-content p{
+  font-size:13px;
+  color:#697386;
+  line-height:1.6;
+}
+
+.news-meta{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:15px;
+  padding-top:12px;
+  border-top:1px solid #eee;
+  font-size:10px;
+  color:#888;
+}
+
+.read-more{
+  display:inline-block;
+  color:#e12635;
+  font-size:12px;
+  font-weight:bold;
+  margin-top:13px;
+  border:0;
+  background:none;
+}
+
+.no-news{
+  grid-column:1/-1;
+  padding:35px;
+  background:white;
+  text-align:center;
+  border-radius:8px;
+}
+
+/* ARTICLE VIEW */
+.article-view{
+  display:none;
+  background:white;
+  padding:25px;
+  border-radius:10px;
+  margin-bottom:25px;
+}
+
+.article-view h2{
+  font-size:25px;
+  margin:15px 0;
+  line-height:1.5;
+}
+
+.article-view p{
+  line-height:1.8;
+  color:#555;
+  margin:15px 0;
+}
+
+.article-image{
+  width:100%;
+  max-height:420px;
+  object-fit:cover;
+  border-radius:9px;
+  margin:20px 0;
+}
+
+.back-btn{
+  background:#101827;
+  color:white;
+  padding:10px 16px;
+  border:0;
+  border-radius:5px;
+}
+
+/* FOOTER */
+footer{
+  background:#101827;
+  color:white;
+  margin-top:45px;
+  padding:35px 0;
+}
+
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:25px;
+}
+
+footer h3{margin-bottom:15px}
+
+footer p,footer a{
+  font-size:12px;
+  line-height:2;
+  color:#c0c7d2;
+}
+
+.footer-links{
+  display:flex;
+  flex-direction:column;
+}
+
+.copyright{
+  border-top:1px solid #354052;
+  margin-top:25px;
+  padding-top:20px;
+  font-size:11px;
+  color:#aab2c0;
+  text-align:center;
+}
+
+/* RESPONSIVE */
+@media(max-width:750px){
+  .hero{grid-template-columns:1fr}
+  .hero-main{min-height:270px}
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .news-image{height:130px}
+  .news-content h3{font-size:14px}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .footer-grid>div:first-child{grid-column:1/-1}
+}
+
+@media(max-width:450px){
+  .news-grid{grid-template-columns:1fr}
+  .news-image{height:190px}
+  .hero-main h1{font-size:25px}
+  .top-flex{font-size:10px}
+  .section-title h2{font-size:20px}
+  .article-view{padding:17px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="container top-flex">
+    <span id="date">EMA NEWS</span>
+    <span id="topLocation">ETHIOPIA | AFRICA | WORLD</span>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="container header-flex">
+    <div class="logo">
+      EMA<span>NEWS</span>
+      <small>YOUR WORLD. YOUR NEWS.</small>
+    </div>
+
+    <div class="header-actions">
+      <button onclick="changeLanguage()" id="langBtn">አማ</button>
+      <button onclick="scrollToNews()" aria-label="Search">⌕</button>
+    </div>
+  </div>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+  <div class="container nav-links">
+    <button class="active" onclick="filterNews('All',this)"
+      data-en="Home" data-am="ዋና ገጽ">Home</button>
+
+    <button onclick="filterNews('Ethiopia',this)"
+      data-en="Ethiopia" data-am="ኢትዮጵያ">Ethiopia</button>
+
+    <button onclick="filterNews('Africa',this)"
+      data-en="Africa" data-am="አፍሪካ">Africa</button>
+
+    <button onclick="filterNews('World',this)"
+      data-en="World" data-am="ዓለም">World</button>
+
+    <button onclick="filterNews('Politics',this)"
+      data-en="Politics" data-am="ፖለቲካ">Politics</button>
+
+    <button onclick="filterNews('Business',this)"
+      data-en="Business" data-am="ንግድ">Business</button>
+
+    <button onclick="filterNews('Technology',this)"
+      data-en="Technology" data-am="ቴክኖሎጂ">Technology</button>
+
+    <button onclick="filterNews('Sports',this)"
+      data-en="Sports" data-am="ስፖርት">Sports</button>
+  </div>
+</nav>
+
+<!-- BREAKING -->
+<div class="breaking">
+  <div class="container breaking-flex">
+    <span class="breaking-label" id="breakingLabel">BREAKING</span>
+    <span id="breakingText">
+      Welcome to EMA NEWS - Your global news platform.
+    </span>
+  </div>
+</div>
+
+<main class="container">
+
+  <!-- SECTION TITLE -->
+  <div class="section-title">
+    <div>
+      <h2 id="mainTitle">Latest <span>News</span></h2>
+      <p id="mainSubtitle"
+        style="font-size:12px;color:#888;margin-top:5px">
+        Ethiopia, Africa and the World
+      </p>
+    </div>
+
+    <span class="updated" id="updateTime">● Connecting...</span>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-main">
+      <span class="tag">EMA NEWS</span>
+
+      <h1 id="heroTitle">
+        Your World.<br>Your News.
+      </h1>
+
+      <p id="heroDesc">
+        Bringing important stories closer to you.
+        Amharic and English news in one place.
+      </p>
+    </div>
+
+    <div class="hero-side">
+      <div class="side-card">
+        <span class="news-category" id="ethiopiaLabel">ETHIOPIA</span>
+        <h3 id="ethiopiaTitle">News from Ethiopia</h3>
+        <p id="ethiopiaDesc">
+          Stay connected with stories from across Ethiopia.
+        </p>
+      </div>
+
+      <div class="side-card">
+        <span class="news-category" id="worldLabel">WORLD</span>
+        <h3 id="worldTitle">Global News Coverage</h3>
+        <p id="worldDesc">
+          Explore news and developments from around the world.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWS SECTION -->
+  <section id="newsSection">
+
+    <div class="search-box">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search news..."
+        oninput="renderNews()">
+
+      <button onclick="renderNews()" id="searchBtn">
+        Search
+      </button>
+    </div>
+
+    <!-- CATEGORIES -->
+    <div class="categories">
+      <button class="category active"
+        onclick="filterNews('All',this)"
+        data-en="All" data-am="ሁሉም">All</button>
+
+      <button class="category"
+        onclick="filterNews('Ethiopia',this)"
+        data-en="Ethiopia" data-am="ኢትዮጵያ">Ethiopia</button>
+
+      <button class="category"
+        onclick="filterNews('Africa',this)"
+        data-en="Africa" data-am="አፍሪካ">Africa</button>
+
+      <button class="category"
+        onclick="filterNews('World',this)"
+        data-en="World" data-am="ዓለም">World</button>
+
+      <button class="category"
+        onclick="filterNews('Politics',this)"
+        data-en="Politics" data-am="ፖለቲካ">Politics</button>
+
+      <button class="category"
+        onclick="filterNews('Business',this)"
+        data-en="Business" data-am="ንግድ">Business</button>
+
+      <button class="category"
+        onclick="filterNews('Technology',this)"
+        data-en="Technology" data-am="ቴክኖሎጂ">Technology</button>
+
+      <button class="category"
+        onclick="filterNews('Sports',this)"
+        data-en="Sports" data-am="ስፖርት">Sports</button>
+    </div>
+
+    <div class="section-title">
+      <h2 id="latestTitle">Latest Stories</h2>
+      <span class="updated" id="newsCount">0 News</span>
+    </div>
+
+    <div class="news-grid" id="newsGrid"></div>
+  </section>
+
+  <!-- ARTICLE VIEW -->
+  <section class="article-view" id="articleView">
+    <button class="back-btn" onclick="closeArticle()" id="backBtn">
+      ← Back to News
+    </button>
+
+    <div id="articleContent"></div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+
+    <div class="footer-grid">
+      <div>
+        <h3 class="logo" style="color:white">
+          EMA<span>NEWS</span>
+        </h3>
+
+        <p id="footerDescription">
+          EMA NEWS is a bilingual news platform
+          covering Ethiopia, Africa and the world.
+        </p>
+      </div>
+
+      <div>
+        <h3 id="footerCategories">Categories</h3>
+
+        <div class="footer-links">
+          <a href="#newsSection"
+            onclick="filterNews('Ethiopia');return false"
+            data-en="Ethiopia" data-am="ኢትዮጵያ">Ethiopia</a>
+
+          <a href="#newsSection"
+            onclick="filterNews('World');return false"
+            data-en="World" data-am="ዓለም">World</a>
+
+          <a href="#newsSection"
+            onclick="filterNews('Business');return false"
+            data-en="Business" data-am="ንግድ">Business</a>
+
+          <a href="#newsSection"
+            onclick="filterNews('Sports');return false"
+            data-en="Sports" data-am="ስፖርት">Sports</a>
+        </div>
+      </div>
+
+      <div>
+        <h3 id="footerAbout">About</h3>
+
+        <div class="footer-links">
+          <a href="#newsSection" id="footerLatest">Latest News</a>
+          <a href="mailto:info@emanews.example" id="footerContact">
+            Contact
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="copyright">
+      © <span id="year"></span> EMA NEWS. All rights reserved.
+    </div>
+  </div>
+</footer>
+
+<script>
+
+/* EMA NEWS FRONTEND */
+
+const API_URL =
+"https://script.google.com/macros/s/AKfycbxk4GaVWIZHHUjXeSZBto4xa0F1L_d1wvXrlkFHqJZyHnX28HlbJu7jtresoXDDfGCV/exec";
+
+let newsData = [];
+let currentCategory = "All";
+let language = "en";
+
+
+/* TRANSLATIONS */
+
+const TEXT = {
+  en: {
+    mainTitle: "Latest News",
+    subtitle: "Ethiopia, Africa and the World",
+    heroTitle: "Your World.<br>Your News.",
+    heroDesc: "Bringing important stories closer to you. Amharic and English news in one place.",
+    ethiopiaTitle: "News from Ethiopia",
+    ethiopiaDesc: "Stay connected with stories from across Ethiopia.",
+    worldTitle: "Global News Coverage",
+    worldDesc: "Explore news and developments from around the world.",
+    search: "Search news...",
+    searchBtn: "Search",
+    latest: "Latest Stories",
+    all: "All",
+    breaking: "BREAKING",
+    back: "← Back to News",
+    read: "Read More →",
+    original: "Read original report →",
+    source: "Source:",
+    published: "Published:",
+    noNews: "No news found.",
+    loading: "● Loading live news...",
+    connected: "● Live News",
+    failed: "● Live news connection failed",
+    footerDescription: "EMA NEWS is a bilingual news platform covering Ethiopia, Africa and the world.",
+    categories: "Categories",
+    about: "About",
+    latestNews: "Latest News",
+    contact: "Contact",
+    count: "News",
+    location: "ETHIOPIA | AFRICA | WORLD"
+  },
+
+  am: {
+    mainTitle: "የቅርብ ጊዜ ዜናዎች",
+    subtitle: "ኢትዮጵያ፣ አፍሪካ እና ዓለም",
+    heroTitle: "ዓለምህ።<br>ዜናህ።",
+    heroDesc: "አስፈላጊ ዜናዎችን ወደ እርስዎ እናቀርባለን። አማርኛና እንግሊዝኛ ዜና በአንድ ቦታ።",
+    ethiopiaTitle: "ከኢትዮጵያ የሚመጡ ዜናዎች",
+    ethiopiaDesc: "ከመላው ኢትዮጵያ የሚመጡ ዜናዎችን ይከታተሉ።",
+    worldTitle: "ዓለም አቀፍ ዜናዎች",
+    worldDesc: "ከዓለም ዙሪያ የሚመጡ ዜናዎችን ይመልከቱ።",
+    search: "ዜና ፈልግ...",
+    searchBtn: "ፈልግ",
+    latest: "የቅርብ ጊዜ ዜናዎች",
+    all: "ሁሉም",
+    breaking: "አስቸኳይ ዜና",
+    back: "← ወደ ዜናዎች ተመለስ",
+    read: "ተጨማሪ አንብብ →",
+    original: "ዋናውን ዜና አንብብ →",
+    source: "ምንጭ፦",
+    published: "የታተመበት፦",
+    noNews: "ዜና አልተገኘም።",
+    loading: "● ዜናዎች በመጫን ላይ...",
+    connected: "● ቀጥታ ዜና",
+    failed: "● የዜና ግንኙነት አልተሳካም",
+    footerDescription: "EMA NEWS ከኢትዮጵያ፣ አፍሪካና ዓለም ዜናዎችን በሁለት ቋንቋዎች የሚያቀርብ የዜና መድረክ ነው።",
+    categories: "ምድቦች",
+    about: "ስለ እኛ",
+    latestNews: "የቅርብ ጊዜ ዜናዎች",
+    contact: "አግኙን",
+    count: "ዜናዎች",
+    location: "ኢትዮጵያ | አፍሪካ | ዓለም"
+  }
+};
+
+
+/* SAFE HTML */
+
+function escapeHTML(value) {
+  return String(value || "").replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
+}
+
+
+/* SAFE URL */
+
+function safeNewsLink(url) {
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.protocol === "https:") {
+      return parsed.href;
+    }
+
+    return "";
+  } catch (e) {
+    return "";
+  }
+}
+
+
+/* IMAGE URL */
+
+function safeImageUrl(url) {
+  try {
+    const parsed = new URL(url);
+
+    if (parsed.protocol === "https:") {
+      return parsed.href;
+    }
+
+    return "";
+  } catch (e) {
+    return "";
+  }
+}
+
+
+/* CATEGORY ICON */
+
+function iconForCategory(category) {
+  const icons = {
+    Ethiopia: "🇪🇹",
+    Africa: "🌍",
+    World: "🌐",
+    Politics: "🏛️",
+    Business: "📈",
+    Technology: "💻",
+    Sports: "⚽"
+  };
+
+  return icons[category] || "📰";
+}
+
+
+/* CATEGORY TRANSLATION */
+
+function translateCategory(category) {
+  if (language === "en") return category;
+
+  const categories = {
+    Ethiopia: "ኢትዮጵያ",
+    Africa: "አፍሪካ",
+    World: "ዓለም",
+    Politics: "ፖለቲካ",
+    Business: "ንግድ",
+    Technology: "ቴክኖሎጂ",
+    Sports: "ስፖርት"
+  };
+
+  return categories[category] || category;
+}
+
+
+/* FORMAT DATE */
+
+function formatNewsDate(date) {
+  if (!date) return "Latest";
+
+  const parsed = new Date(date);
+
+  if (isNaN(parsed.getTime())) return "Latest";
+
+  return parsed.toLocaleDateString(
+    language === "am" ? "am-ET" : "en-US"
+  );
+}
+
+
+/* LOAD LIVE NEWS */
+
+async function loadLiveNews() {
+  const status = document.getElementById("updateTime");
+  const oldNews = newsData;
+
+  try {
+    if (status) {
+      status.textContent = TEXT[language].loading;
+    }
+
+    const response = await fetch(API_URL, {
+      cache: "no-store"
+    });
+
+    if (!response.ok) {
+      throw new Error("API request failed");
+    }
+
+    const data = await response.json();
+
+    if (
+      data.status !== "success" ||
+      !Array.isArray(data.news)
+    ) {
+      throw new Error("Invalid news data");
+    }
+
+    newsData = data.news.map((n, index) => {
+      const category = n.category || "World";
+
+      return {
+        id: index + 1,
+        category: category,
+        icon: iconForCategory(category),
+        title: n.title || "News",
+        amTitle: n.amTitle || n.title || "ዜና",
+        summary: n.description || "",
+        amSummary: n.amSummary || n.description || "",
+        imageUrl: safeImageUrl(n.imageUrl),
+        source: n.source || "News source",
+        time: formatNewsDate(n.publishedAt),
+        link: safeNewsLink(n.link)
+      };
+    });
+
+    renderNews();
+    updateBreakingNews();
+
+    if (status) {
+      status.textContent =
+        TEXT[language].connected +
+        " | " + newsData.length +
+        (language === "am" ? " ዜናዎች" : " stories");
+    }
+
+  } catch (error) {
+    console.error("EMA NEWS API:", error);
+
+    if (status) {
+      status.textContent = TEXT[language].failed;
+    }
+
+    if (oldNews.length === 0) {
+      renderNews();
+    }
+  }
+}
+
+
+/* BREAKING NEWS */
+
+function updateBreakingNews() {
+  const breakingText =
+    document.getElementById("breakingText");
+
+  if (!breakingText) return;
+
+  if (newsData.length > 0) {
+    const first = newsData[0];
+
+    breakingText.textContent =
+      language === "am" ? first.amTitle : first.title;
+
+  } else {
+    breakingText.textContent =
+      language === "am"
+        ? "እንኳን ወደ EMA NEWS በደህና መጡ።"
+        : "Welcome to EMA NEWS - Your global news platform.";
+  }
+}
+
+
+/* RENDER NEWS */
+
+function renderNews() {
+  const grid = document.getElementById("newsGrid");
+  const searchInput = document.getElementById("searchInput");
+
+  if (!grid || !searchInput) return;
+
+  const search = searchInput.value.toLowerCase().trim();
+
+  const filtered = newsData.filter(n => {
+    const title =
+      language === "am" ? n.amTitle : n.title;
+
+    const summary =
+      language === "am" ? n.amSummary : n.summary;
+
+    const matchesCategory =
+      currentCategory === "All" ||
+      n.category.toLowerCase() ===
+      currentCategory.toLowerCase();
+
+    const matchesSearch =
+      title.toLowerCase().includes(search) ||
+      summary.toLowerCase().includes(search) ||
+      n.category.toLowerCase().includes(search) ||
+      n.source.toLowerCase().includes(search);
+
+    return matchesCategory && matchesSearch;
+  });
+
+  const count = document.getElementById("newsCount");
+
+  if (count) {
+    count.textContent =
+      filtered.length + " " + TEXT[language].count;
+  }
+
+  if (filtered.length === 0) {
+    grid.innerHTML =
+      '<div class="no-news">' +
+      escapeHTML(TEXT[language].noNews) +
+      '</div>';
+
+    return;
+  }
+
+  grid.innerHTML = filtered.map(n => {
+    const title =
+      language === "am" ? n.amTitle : n.title;
+
+    const summary =
+      language === "am" ? n.amSummary : n.summary;
+
+    const image = n.imageUrl
+      ? `<img src="${escapeHTML(n.imageUrl)}"
+           alt="${escapeHTML(title)}"
+           loading="lazy"
+           onerror="this.parentElement.innerHTML='${n.icon}'">`
+      : n.icon;
+
+    return `
+      <article class="news-card">
+
+        <div class="news-image">
+          ${image}
+        </div>
+
+        <div class="news-content">
+
+          <span class="news-category">
+            ${escapeHTML(translateCategory(n.category))}
+          </span>
+
+          <h3>
+            ${escapeHTML(title)}
+          </h3>
+
+          <p>
+            ${escapeHTML(summary)}
+          </p>
+
+          <div class="news-meta">
+            <span>${escapeHTML(n.source)}</span>
+            <span>${escapeHTML(n.time)}</span>
+          </div>
+
+          <button
+            class="read-more"
+            onclick="openArticle(${n.id})">
+            ${escapeHTML(TEXT[language].read)}
+          </button>
+
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+
+/* CATEGORY FILTER */
+
+function filterNews(category, button) {
+  currentCategory = category;
+
+  document.querySelectorAll(".category").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  document.querySelectorAll(".nav-links button").forEach(b => {
+    b.classList.remove("active");
+  });
+
+  if (button) {
+    button.classList.add("active");
+  }
+
+  renderNews();
+
+  document.getElementById("newsSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+
+/* LANGUAGE SWITCH */
+
+function changeLanguage() {
+  language = language === "en" ? "am" : "en";
+
+  const t = TEXT[language];
+
+  document.documentElement.lang = language;
+
+  document.getElementById("langBtn").textContent =
+    language === "en" ? "አማ" : "EN";
+
+  document.getElementById("topLocation").textContent =
+    t.location;
+
+  document.getElementById("mainTitle").innerHTML =
+    language === "en"
+      ? 'Latest <span>News</span>'
+      : 'የቅርብ ጊዜ <span>ዜናዎች</span>';
+
+  document.getElementById("mainSubtitle").textContent =
+    t.subtitle;
+
+  document.getElementById("heroTitle").innerHTML =
+    t.heroTitle;
+
+  document.getElementById("heroDesc").textContent =
+    t.heroDesc;
+
+  document.getElementById("ethiopiaTitle").textContent =
+    t.ethiopiaTitle;
+
+  document.getElementById("ethiopiaDesc").textContent =
+    t.ethiopiaDesc;
+
+  document.getElementById("worldTitle").textContent =
+    t.worldTitle;
+
+  document.getElementById("worldDesc").textContent =
+    t.worldDesc;
+
+  document.getElementById("searchInput").placeholder =
+    t.search;
+
+  document.getElementById("searchBtn").textContent =
+    t.searchBtn;
+
+  document.getElementById("latestTitle").textContent =
+    t.latest;
+
+  document.getElementById("breakingLabel").textContent =
+    t.breaking;
+
+  document.getElementById("backBtn").textContent =
+    t.back;
+
+  document.getElementById("footerDescription").textContent =
+    t.footerDescription;
+
+  document.getElementById("footerCategories").textContent =
+    t.categories;
+
+  document.getElementById("footerAbout").textContent =
+    t.about;
+
+  document.getElementById("footerLatest").textContent =
+    t.latestNews;
+
+  document.getElementById("footerContact").textContent =
+    t.contact;
+
+  document.querySelectorAll("[data-en][data-am]").forEach(el => {
+    el.textContent =
+      language === "am"
+        ? el.getAttribute("data-am")
+        : el.getAttribute("data-en");
+  });
+
+  renderNews();
+  updateBreakingNews();
+
+  const status = document.getElementById("updateTime");
+
+  if (status && newsData.length > 0) {
+    status.textContent =
+      t.connected + " | " + newsData.length +
+      (language === "am" ? " ዜናዎች" : " stories");
+  }
+
+  // Update article if currently open
+  if (
+    document.getElementById("articleView").style.display === "block" &&
+    currentArticleId !== null
+  ) {
+    openArticle(currentArticleId);
+  }
+}
+
+
+/* ARTICLE VIEW */
+
+let currentArticleId = null;
+
+function openArticle(id) {
+  const n = newsData.find(x => x.id === id);
+
+  if (!n) return;
+
+  currentArticleId = id;
+
+  const title =
+    language === "am" ? n.amTitle : n.title;
+
+  const summary =
+    language === "am" ? n.amSummary : n.summary;
+
+  const link = safeNewsLink(n.link);
+
+  const articleImage = n.imageUrl
+    ? `<img class="article-image"
+         src="${escapeHTML(n.imageUrl)}"
+         alt="${escapeHTML(title)}"
+         onerror="this.style.display='none'">`
+    : "";
+
+  document.getElementById("newsSection").style.display =
+    "none";
+
+  document.querySelector(".hero").style.display =
+    "none";
+
+  const view = document.getElementById("articleView");
+
+  view.style.display = "block";
+
+  document.getElementById("articleContent").innerHTML = `
+    ${articleImage}
+
+    <span class="news-category">
+      ${escapeHTML(translateCategory(n.category))}
+    </span>
+
+    <h2>${escapeHTML(title)}</h2>
+
+    <p>${escapeHTML(summary)}</p>
+
+    <p>
+      <b>${escapeHTML(TEXT[language].source)}</b>
+      ${escapeHTML(n.source)}
+    </p>
+
+    <p>
+      <b>${escapeHTML(TEXT[language].published)}</b>
+      ${escapeHTML(n.time)}
+    </p>
+
+    ${link ? `
+      <p>
+        <a href="${escapeHTML(link)}"
+           target="_blank"
+           rel="noopener noreferrer"
+           class="read-more">
+          ${escapeHTML(TEXT[language].original)}
+        </a>
+      </p>
+    ` : ""}
+  `;
+
+  window.scrollTo(0, 0);
+}
+
+
+/* CLOSE ARTICLE */
+
+function closeArticle() {
+  currentArticleId = null;
+
+  document.getElementById("articleView").style.display =
+    "none";
+
+  document.getElementById("newsSection").style.display =
+    "block";
+
+  document.querySelector(".hero").style.display =
+    "grid";
+
+  document.getElementById("newsSection").scrollIntoView({
+    behavior: "smooth"
+  });
+}
+
+
+/* SCROLL TO NEWS */
+
+function scrollToNews() {
+  document.getElementById("newsSection").scrollIntoView({
+    behavior: "smooth"
+  });
+
+  document.getElementById("searchInput").focus();
+}
+
+
+/* DATE AND YEAR */
+
+function updateClock() {
+  const dateElement = document.getElementById("date");
+
+  if (dateElement) {
+    dateElement.textContent =
+      new Date().toLocaleDateString(
+        language === "am" ? "am-ET" : "en-US",
+        {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        }
+      );
+  }
+}
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+
+/* START WEBSITE */
+
+updateClock();
+renderNews();
+loadLiveNews();
+
+
+/* AUTO REFRESH EVERY 5 MINUTES */
+
+setInterval(function() {
+  loadLiveNews();
+  updateClock();
+}, 5 * 60 * 1000);
+
+</script>
+
+</body>
+</html>
